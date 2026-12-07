@@ -1,4 +1,4 @@
-print("Name: Bisista Shrestha\nUSN: 1WA24CS086")
+print("Name: Ashmitha Sasikumar \nUSN: 1WA24CS065")
 from itertools import count
 
 counter = count()
