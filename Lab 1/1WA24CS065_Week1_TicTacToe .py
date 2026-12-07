@@ -7,8 +7,8 @@ Original file is located at
     https://colab.research.google.com/drive/1YK3tFKEGJkmg3pIaR0wvNDcFS_odYUtV
 """
 
-print("Name: Bisista Shrestha")
-print("USN: 1WA24CS086")
+print("Name: Ashmitha Sasikumar")
+print("USN: 1WA24CS065")
 
 import copy
 def print_board(board):
