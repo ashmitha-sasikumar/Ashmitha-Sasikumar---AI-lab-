@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1tTt8lyObFhgthYGM_T2NcTWL9-xIeYaw
 """
 
-print("Name: Bisista  Shrestha \nUSN: 1WA24CS086")
+print("Name: Ashmitha Sasikumar \nUSN: 1WA24CS065")
 import random
 
 # Randomly create the environment
