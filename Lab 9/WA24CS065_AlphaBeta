@@ -1,0 +1,76 @@
+print("Name: Bisista Shrestha\nUSN: 1WA24CS086")
+tree = [[[10, 9], [14, 18]], [[5, 4], [50, 3]]]
+
+pruned = []
+log = []
+
+
+def label(node):
+    if isinstance(node, int):
+        return str(node)
+    return "(" + ", ".join(label(c) for c in node) + ")"
+
+
+def max_value(node, alpha, beta, depth):
+    pad = "    " * depth
+    if isinstance(node, int):
+        log.append(f"{pad}Leaf {node}")
+        return node, [node]
+    log.append(f"{pad}MAX node {label(node)}   α={alpha}  β={beta}")
+    v, path = float("-inf"), []
+    for i, child in enumerate(node):
+        val, p = min_value(child, alpha, beta, depth + 1)
+        if val > v:
+            v, path = val, p
+        if v >= beta:
+            for rest in node[i + 1:]:
+                pruned.append(label(rest))
+                log.append(f"{pad}    ✂ PRUNED {label(rest)}   (v={v} ≥ β={beta})")
+            log.append(f"{pad}MAX returns {v}")
+            return v, path
+        alpha = max(alpha, v)
+    log.append(f"{pad}MAX returns {v}")
+    return v, path
+
+
+def min_value(node, alpha, beta, depth):
+    pad = "    " * depth
+    if isinstance(node, int):
+        log.append(f"{pad}Leaf {node}")
+        return node, [node]
+    log.append(f"{pad}MIN node {label(node)}   α={alpha}  β={beta}")
+    v, path = float("inf"), []
+    for i, child in enumerate(node):
+        val, p = max_value(child, alpha, beta, depth + 1)
+        if val < v:
+            v, path = val, p
+        if v <= alpha:
+            for rest in node[i + 1:]:
+                pruned.append(label(rest))
+                log.append(f"{pad}    ✂ PRUNED {label(rest)}   (v={v} ≤ α={alpha})")
+            log.append(f"{pad}MIN returns {v}")
+            return v, path
+        beta = min(beta, v)
+    log.append(f"{pad}MIN returns {v}")
+    return v, path
+
+
+def banner(text):
+    print("=" * 70)
+    print(text.center(70))
+    print("=" * 70)
+
+
+value, path = max_value(tree, float("-inf"), float("inf"), 0)
+
+banner("ALPHA-BETA PRUNING")
+print("Game tree :", label(tree))
+print()
+banner("SEARCH TRACE")
+print("\n".join(log))
+print()
+banner("RESULT")
+print(f"Root value (MAX)  : {value}")
+print(f"Optimal leaf      : {path[-1]}")
+print(f"Pruned branches   : {', '.join(pruned) if pruned else 'none'}")
+print("=" * 70)
