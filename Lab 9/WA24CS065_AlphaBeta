@@ -1,4 +1,4 @@
-print("Name: Bisista Shrestha\nUSN: 1WA24CS086")
+print("Name: Ashmitha Sasikumar \nUSN: 1WA24CS065")
 tree = [[[10, 9], [14, 18]], [[5, 4], [50, 3]]]
 
 pruned = []
